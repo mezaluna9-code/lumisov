@@ -21,6 +21,10 @@
     .auth-form label{display:grid;gap:6px;color:var(--ink);font-size:.9rem;font-weight:600}
     .auth-form input,.auth-form select{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
     .auth-form input:focus,.auth-form select:focus{outline:2px solid var(--gold);outline-offset:1px}
+    .password-field{display:flex;gap:8px;align-items:center}
+    .password-field input{flex:1;min-width:0}
+    .password-toggle{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);color:var(--ink);font-size:.82rem;font-weight:600;cursor:pointer}
+    .password-toggle:hover{border-color:var(--gold);background:var(--butter)}
     .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     #auth-status{min-height:24px;margin:16px 0 0;font-size:.92rem}
     #auth-status[data-kind="error"]{color:#a13e32}#auth-status[data-kind="success"]{color:#486b43}
@@ -57,7 +61,7 @@
           </div>
           <form id="login-form" class="auth-form" data-auth-panel="login">
             <label>Email address<input name="email" type="email" autocomplete="email" required></label>
-            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <label>Password<span class="password-field"><input name="password" type="password" autocomplete="current-password" minlength="8" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password" aria-pressed="false">Show</button></span></label>
             <button class="button button-gold" type="submit">Sign in</button>
           </form>
           <form id="register-form" class="auth-form" data-auth-panel="register" hidden>
@@ -73,7 +77,7 @@
             </div>
             <label>City / regency<input name="city" autocomplete="address-level2"></label>
             <label>Email address<input name="email" type="email" autocomplete="email" required></label>
-            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label>Password<span class="password-field"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password" aria-pressed="false">Show</button></span></label>
             <button class="button button-gold" type="submit">Create teacher account</button>
             <p class="auth-note">Use your own email address. You may be asked to confirm it before signing in.</p>
           </form>
