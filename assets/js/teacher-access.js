@@ -89,7 +89,7 @@ registerForm.addEventListener("submit", async event => {
   const { data, error } = await supabase.auth.signUp({
     email,
     password: String(form.get("password")),
-    options: { data: profile }
+    options: { data: profile, emailRedirectTo: `${window.location.origin}/teacher-access.html` }
   });
   if (error) {
     button.disabled = false;
