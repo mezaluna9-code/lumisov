@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Access | Lumisov</title>
+  <meta name="description" content="Create a teacher account or sign in to access Lumisov vocational English resources.">
+  <meta name="theme-color" content="#f8f6f0">
+  <link rel="canonical" href="https://lumisov.com/teacher-access.html">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    .auth-wrap{width:min(620px,calc(100% - 40px));margin:48px auto 84px}
+    .auth-card{padding:clamp(24px,5vw,42px);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft)}
+    .auth-tabs{display:flex;gap:8px;margin:24px 0}
+    .auth-tabs button{flex:1;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--body);cursor:pointer}
+    .auth-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:white}
+    .auth-form{display:grid;gap:15px}
+    .auth-form label{display:grid;gap:6px;color:var(--ink);font-size:.9rem;font-weight:600}
+    .auth-form input,.auth-form select{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+    .auth-form input:focus,.auth-form select:focus{outline:2px solid var(--gold);outline-offset:1px}
+    .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    #auth-status{min-height:24px;margin:16px 0 0;font-size:.92rem}
+    #auth-status[data-kind="error"]{color:#a13e32}#auth-status[data-kind="success"]{color:#486b43}
+    .auth-note{font-size:.84rem;color:var(--muted)}
+    [hidden]{display:none!important}
+    @media(max-width:600px){.auth-grid{grid-template-columns:1fr}.auth-wrap{margin-top:28px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Lumisov home"><img src="assets/images/lumisov-logo.png" alt="Lumisov"></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="books.html">Books</a><a href="printables.html">Printables</a>
+        <a href="vocational-english.html">Vocational English</a><a href="index.html#about">About</a>
+      </nav>
+      <a class="header-link" href="vocational-english.html">Back to programs ↗</a>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">LUMISOV · TEACHER COMMUNITY</p>
+        <h1>Welcome, <em>educator.</em></h1>
+        <p>Create an account or sign in to access teacher resources as they become available.</p>
+      </div>
+    </section>
+    <div class="auth-wrap">
+      <section class="auth-card" aria-label="Teacher account">
+        <div id="auth-forms">
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button type="button" data-auth-tab="login" aria-selected="true">Sign in</button>
+            <button type="button" data-auth-tab="register" aria-selected="false">Create account</button>
+          </div>
+          <form id="login-form" class="auth-form" data-auth-panel="login">
+            <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <button class="button button-gold" type="submit">Sign in</button>
+          </form>
+          <form id="register-form" class="auth-form" data-auth-panel="register" hidden>
+            <div class="auth-grid">
+              <label>Full name<input name="full_name" autocomplete="name" required minlength="2" maxlength="120"></label>
+              <label>School / institution<input name="school_name" autocomplete="organization" required minlength="2" maxlength="180"></label>
+            </div>
+            <div class="auth-grid">
+              <label>School type
+                <select name="school_type"><option value="">Select (optional)</option><option>Public</option><option>Private</option><option>Other</option></select>
+              </label>
+              <label>Province<input name="province" autocomplete="address-level1"></label>
+            </div>
+            <label>City / regency<input name="city" autocomplete="address-level2"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <button class="button button-gold" type="submit">Create teacher account</button>
+            <p class="auth-note">Use your own email address. You may be asked to confirm it before signing in.</p>
+          </form>
+        </div>
+        <div id="account-panel" hidden>
+          <p class="eyebrow">ACCOUNT</p>
+          <h2 id="account-name">Teacher</h2>
+          <p id="account-school"></p>
+          <p id="account-email" class="auth-note"></p>
+          <button id="sign-out" class="button button-secondary" type="button">Sign out</button>
+        </div>
+        <p id="auth-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom"><span>© 2026 Lumisov</span><span>Read. Create. Discover.</span></div>
+  </footer>
+  <script type="module" src="assets/js/teacher-access.js"></script>
+</body>
+</html>
