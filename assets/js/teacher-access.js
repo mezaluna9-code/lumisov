@@ -20,6 +20,19 @@ function setTab(tab) {
 }
 tabs.forEach(button => button.addEventListener("click", () => setTab(button.dataset.authTab)));
 
+document.querySelectorAll("[data-toggle-password]").forEach(toggle => {
+  toggle.addEventListener("click", () => {
+    const input = toggle.parentElement.querySelector('input[name="password"]');
+    const reveal = input.type === "password";
+    input.type = reveal ? "text" : "password";
+    toggle.textContent = reveal ? "Hide" : "Show";
+    toggle.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+    toggle.setAttribute("aria-pressed", String(reveal));
+    input.focus();
+  });
+});
+
+
 function friendlyError(error) {
   const text = error?.message || "Something went wrong. Please try again.";
   if (/invalid login credentials/i.test(text)) return "Email or password is incorrect.";
