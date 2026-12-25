@@ -1472,3 +1472,64 @@ footer img[alt="Lumisov"] {
  .homepage-category-number { top:20px; left:24px; }
  .homepage-category-arrow { right:22px; bottom:20px; }
 }
+
+
+/* HOMEPAGE REFINEMENT — Lumi + tactile category cards */
+.homepage-simple-heading {
+  margin-bottom: 42px;
+}
+.homepage-lumi {
+  width: auto;
+  height: 190px;
+  max-width: min(78vw, 320px);
+  margin: 22px auto 0;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(53, 44, 24, 0.10));
+}
+.homepage-category {
+  min-height: 285px;
+  padding: 30px;
+  border: 1px solid rgba(41, 41, 31, 0.10);
+  box-shadow: 0 10px 26px rgba(53, 44, 24, 0.055);
+}
+.homepage-books {
+  background: linear-gradient(145deg, #e7eee1, #d8e3d1);
+}
+.homepage-printables {
+  background: linear-gradient(145deg, #fae8df, #f1d8ce);
+}
+.homepage-vocational {
+  background: linear-gradient(145deg, #eee9f5, #dfd8eb);
+}
+.homepage-category-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(41, 41, 31, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.48);
+  opacity: 1;
+}
+.homepage-category h2 {
+  max-width: 260px;
+  padding-right: 38px;
+}
+.homepage-category-arrow {
+  background: rgba(255, 253, 248, 0.45);
+  transition: transform .22s ease, background .22s ease;
+}
+.homepage-category:hover .homepage-category-arrow {
+  transform: translate(3px, -3px);
+  background: rgba(255, 253, 248, 0.85);
+}
+@media (max-width: 800px) {
+  .homepage-lumi {
+    height: 155px;
+    margin-top: 18px;
+  }
+  .homepage-category {
+    min-height: 180px;
+  }
+}
