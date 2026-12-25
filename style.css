@@ -1449,3 +1449,26 @@ footer img[alt="Lumisov"] {
   .vocational-program-card { min-height: 220px; }
   .program-detail { align-items: flex-start; flex-direction: column; gap: 12px; }
 }
+
+
+/* SIMPLE HOMEPAGE */
+.homepage-simple { padding: 74px 0 100px; }
+.homepage-simple-heading { text-align:center; margin: 0 auto 48px; }
+.homepage-simple-heading .eyebrow { margin-bottom: 14px; }
+.homepage-simple-heading h1 { margin:0; font-size:clamp(2.6rem,6vw,5rem); }
+.homepage-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.homepage-category { position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:300px; padding:30px; overflow:hidden; border-radius:var(--radius-lg); border:1px solid rgba(41,41,31,.05); transition:transform .22s ease,box-shadow .22s ease; }
+.homepage-category:hover { transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+.homepage-books { background:var(--sage); }
+.homepage-printables { background:var(--coral); }
+.homepage-vocational { background:var(--lavender); }
+.homepage-category-number { position:absolute; top:25px; left:30px; font-size:.78rem; font-weight:700; letter-spacing:.12em; opacity:.7; }
+.homepage-category h2 { max-width:280px; margin:0; font-size:clamp(1.8rem,3vw,2.6rem); }
+.homepage-category-arrow { position:absolute; right:28px; bottom:26px; display:grid; place-items:center; width:42px; height:42px; border:1px solid currentColor; border-radius:50%; font-size:1.2rem; }
+@media(max-width:800px) {
+ .homepage-simple { padding:54px 0 72px; }
+ .homepage-category-grid { grid-template-columns:1fr; gap:14px; }
+ .homepage-category { min-height:190px; padding:24px; }
+ .homepage-category-number { top:20px; left:24px; }
+ .homepage-category-arrow { right:22px; bottom:20px; }
+}
