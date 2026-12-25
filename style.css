@@ -1619,3 +1619,15 @@ footer img[alt="Lumisov"] {
     max-width: min(82vw, 340px);
   }
 }
+
+
+/* Center homepage headline */
+.homepage-simple-heading {
+  width: 100%;
+  text-align: center;
+}
+.homepage-simple-heading h1 {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
