@@ -1595,3 +1595,27 @@ footer img[alt="Lumisov"] {
     height: 145px;
   }
 }
+
+
+/* HOMEPAGE SCALE BALANCE */
+.homepage-simple-heading h1 {
+  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+  line-height: 1.12;
+}
+.homepage-lumi {
+  height: 270px;
+  max-width: min(82vw, 420px);
+  margin-top: 10px;
+}
+.homepage-simple-heading {
+  margin-bottom: 30px;
+}
+@media (max-width: 800px) {
+  .homepage-simple-heading h1 {
+    font-size: clamp(2.2rem, 8vw, 3.1rem);
+  }
+  .homepage-lumi {
+    height: 215px;
+    max-width: min(82vw, 340px);
+  }
+}
