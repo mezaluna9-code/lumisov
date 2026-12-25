@@ -22,23 +22,25 @@ function say(message, kind = "info") {
 async function init() {
   const result = await supabase.auth.getSession();
   session = result.data.session;
-  const found = await supabase.from("learning_resources").select("id,title,storage_path")
-    .eq("slug", "solving-simple-workplace-problems").eq("is_published", true).single();
 
-  if (found.error || !found.data) {
-    say("This workbook is not available yet. Please try again later.", "error");
-    previewButton.disabled = true;
-    downloadButton.disabled = true;
-    return;
-  }
-
-  resource = found.data;
+  // Public visitors can preview without querying the teacher-only resource table.
   if (!session?.user) {
     say("Preview the first four pages freely. Sign in is required only to download the full workbook.");
     downloadButton.textContent = "Sign in to download";
     return;
   }
 
+  const found = await supabase.from("learning_resources").select("id,title,storage_path")
+    .eq("slug", "solving-simple-workplace-problems").eq("is_published", true).single();
+
+  if (found.error || !found.data) {
+    console.error("Workbook resource lookup failed", found.error);
+    say("The workbook download is temporarily unavailable. The public preview may still be available.", "error");
+    downloadButton.disabled = true;
+    return;
+  }
+
+  resource = found.data;
   const profile = await supabase.from("teacher_profiles").select("full_name")
     .eq("id", session.user.id).maybeSingle();
   teacherName = profile.data?.full_name?.trim() || session.user.user_metadata?.full_name?.trim() || "Teacher";
