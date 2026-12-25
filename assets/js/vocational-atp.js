@@ -22,18 +22,8 @@ function say(message, kind = "info") {
 async function init() {
   const result = await supabase.auth.getSession();
   session = result.data.session;
-  if (!session?.user) {
-    say("Sign in to preview or download this teacher resource.");
-    previewButton.textContent = "Sign in to access preview";
-    downloadButton.textContent = "Sign in to download";
-    return;
-  }
-
-  const [found, profile] = await Promise.all([
-    supabase.from("learning_resources").select("id,title,storage_path")
-      .eq("slug", "solving-simple-workplace-problems").eq("is_published", true).single(),
-    supabase.from("teacher_profiles").select("full_name").eq("id", session.user.id).maybeSingle()
-  ]);
+  const found = await supabase.from("learning_resources").select("id,title,storage_path")
+    .eq("slug", "solving-simple-workplace-problems").eq("is_published", true).single();
 
   if (found.error || !found.data) {
     say("This workbook is not available yet. Please try again later.", "error");
@@ -43,6 +33,14 @@ async function init() {
   }
 
   resource = found.data;
+  if (!session?.user) {
+    say("Preview the first four pages freely. Sign in is required only to download the full workbook.");
+    downloadButton.textContent = "Sign in to download";
+    return;
+  }
+
+  const profile = await supabase.from("teacher_profiles").select("full_name")
+    .eq("id", session.user.id).maybeSingle();
   teacherName = profile.data?.full_name?.trim() || session.user.user_metadata?.full_name?.trim() || "Teacher";
 
   const logged = await supabase.from("resource_access_events").insert({
@@ -61,10 +59,6 @@ async function signedUrl(path) {
 }
 
 previewButton.addEventListener("click", async () => {
-  if (!session?.user) {
-    location.href = "teacher-access.html?next=vocational-atp.html%23workbook";
-    return;
-  }
   previewButton.disabled = true;
   say("Opening the four-page preview…");
   try {
