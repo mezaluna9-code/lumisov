@@ -29,6 +29,8 @@
     #auth-status{min-height:24px;margin:16px 0 0;font-size:.92rem}
     #auth-status[data-kind="error"]{color:#a13e32}#auth-status[data-kind="success"]{color:#486b43}
     .auth-note{font-size:.84rem;color:var(--muted)}
+    .account-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .account-actions a{text-decoration:none}
     [hidden]{display:none!important}
     @media(max-width:600px){.auth-grid{grid-template-columns:1fr}.auth-wrap{margin-top:28px}}
   </style>
@@ -87,7 +89,10 @@
           <h2 id="account-name">Teacher</h2>
           <p id="account-school"></p>
           <p id="account-email" class="auth-note"></p>
-          <button id="sign-out" class="button button-secondary" type="button">Sign out</button>
+          <div class="account-actions">
+            <a class="button button-gold" href="vocational-english.html#atp">Continue to Vocational English ↗</a>
+            <button id="sign-out" class="button button-secondary" type="button">Sign out</button>
+          </div>
         </div>
         <p id="auth-status" role="status" aria-live="polite"></p>
       </section>
